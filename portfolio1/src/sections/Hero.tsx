@@ -15,7 +15,8 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ onNavClick }) => {
-  const { name, titles, resumeUrl, profileImage } = portfolioData.personalInfo;
+  // const { name, titles, resumeUrl, profileImage } = portfolioData.personalInfo;
+  const { titles, resumeUrl, profileImage } = portfolioData.personalInfo;
 
   // Custom typewriter state
   const [titleIdx, setTitleIdx] = useState(0);
