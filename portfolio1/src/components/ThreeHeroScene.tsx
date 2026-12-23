@@ -1,5 +1,5 @@
-import React, { useEffect, useRef } from 'react';
-import * as THREE from 'three';
+import React, { useEffect, useRef } from "react";
+import * as THREE from "three";
 
 export const ThreeHeroScene: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -22,19 +22,21 @@ export const ThreeHeroScene: React.FC = () => {
     // Renderer
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    // renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     container.appendChild(renderer.domElement);
 
     // Objects
     // Create a dense cloud of glowing particles structured as a sphere
-    const count = 900;
+    // const count = 900;
+    const count = window.innerWidth < 768 ? 250 : 600;
     const geometry = new THREE.BufferGeometry();
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
 
-    const colorPrimary = new THREE.Color('#2563EB');
-    const colorSecondary = new THREE.Color('#7C3AED');
-    const colorAccent = new THREE.Color('#06B6D4');
+    const colorPrimary = new THREE.Color("#2563EB");
+    const colorSecondary = new THREE.Color("#7C3AED");
+    const colorAccent = new THREE.Color("#06B6D4");
 
     for (let i = 0; i < count; i++) {
       // Spherical coordinates
@@ -66,18 +68,18 @@ export const ThreeHeroScene: React.FC = () => {
       colors[i * 3 + 2] = mixedColor.b;
     }
 
-    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
 
     // Particle texture (small circle)
-    const canvas = document.createElement('canvas');
+    const canvas = document.createElement("canvas");
     canvas.width = 16;
     canvas.height = 16;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext("2d");
     if (ctx) {
       const grad = ctx.createRadialGradient(8, 8, 0, 8, 8, 8);
-      grad.addColorStop(0, 'rgba(255,255,255,1)');
-      grad.addColorStop(1, 'rgba(255,255,255,0)');
+      grad.addColorStop(0, "rgba(255,255,255,1)");
+      grad.addColorStop(1, "rgba(255,255,255,0)");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 16, 16);
     }
@@ -90,7 +92,7 @@ export const ThreeHeroScene: React.FC = () => {
       vertexColors: true,
       transparent: true,
       depthWrite: false,
-      blending: THREE.AdditiveBlending
+      blending: THREE.AdditiveBlending,
     });
 
     // Points mesh
@@ -104,7 +106,7 @@ export const ThreeHeroScene: React.FC = () => {
       wireframe: true,
       transparent: true,
       opacity: 0.07,
-      blending: THREE.AdditiveBlending
+      blending: THREE.AdditiveBlending,
     });
     const icoMesh = new THREE.Mesh(icoGeom, icoMat);
     scene.add(icoMesh);
@@ -125,7 +127,7 @@ export const ThreeHeroScene: React.FC = () => {
       mouseY = (event.clientY - window.innerHeight / 2) / 100;
     };
 
-    window.addEventListener('mousemove', onMouseMove);
+    window.addEventListener("mousemove", onMouseMove);
 
     // Resize handler
     const onResize = () => {
@@ -137,11 +139,11 @@ export const ThreeHeroScene: React.FC = () => {
       renderer.setSize(w, h);
     };
 
-    window.addEventListener('resize', onResize);
+    window.addEventListener("resize", onResize);
 
     // Animation Loop
     const clock = new THREE.Clock();
-
+// let animationFrameId: number;
     const animate = () => {
       const time = clock.getElapsedTime();
 
@@ -167,8 +169,8 @@ export const ThreeHeroScene: React.FC = () => {
 
     // Clean up
     return () => {
-      window.removeEventListener('mousemove', onMouseMove);
-      window.removeEventListener('resize', onResize);
+      window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("resize", onResize);
       if (container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);
       }
@@ -182,8 +184,8 @@ export const ThreeHeroScene: React.FC = () => {
   }, []);
 
   return (
-    <div 
-      ref={containerRef} 
+    <div
+      ref={containerRef}
       className="absolute top-0 right-0 w-full lg:w-1/2 h-[50vh] lg:h-full z-0 opacity-40 lg:opacity-75 pointer-events-none select-none"
     />
   );

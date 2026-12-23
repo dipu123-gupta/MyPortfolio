@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from "react";
 
 export const BackgroundEffects: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -7,7 +7,7 @@ export const BackgroundEffects: React.FC = () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     let animationFrameId: number;
@@ -15,16 +15,20 @@ export const BackgroundEffects: React.FC = () => {
     let height = (canvas.height = window.innerHeight);
 
     const particles: Particle[] = [];
-    const maxParticles = Math.min(120, Math.floor((width * height) / 12000));
+    // const maxParticles = Math.min(120, Math.floor((width * height) / 12000));
+    const maxParticles = Math.min(
+      width < 768 ? 25 : 65,
+      Math.floor((width * height) / 18000),
+    );
     const connectionDistance = 120;
     const mouse = { x: -1000, y: -1000, radius: 160 };
 
     // Neon particle colors
     const colors = [
-      { r: 6, g: 182, b: 212 },   // cyan
-      { r: 124, g: 58, b: 237 },  // purple
-      { r: 37, g: 99, b: 235 },   // blue
-      { r: 217, g: 70, b: 239 },  // pink
+      { r: 6, g: 182, b: 212 }, // cyan
+      { r: 124, g: 58, b: 237 }, // purple
+      { r: 37, g: 99, b: 235 }, // blue
+      { r: 217, g: 70, b: 239 }, // pink
     ];
 
     class Particle {
@@ -87,7 +91,8 @@ export const BackgroundEffects: React.FC = () => {
 
     const onMouseMove = (e: MouseEvent) => {
       mouse.x = e.clientX;
-      mouse.y = e.clientY + window.scrollY;
+      // mouse.y = e.clientY + window.scrollY;
+      mouse.y = e.clientY;
     };
 
     const onMouseLeave = () => {
@@ -100,9 +105,9 @@ export const BackgroundEffects: React.FC = () => {
       height = canvas.height = window.innerHeight;
     };
 
-    window.addEventListener('mousemove', onMouseMove);
-    window.addEventListener('mouseleave', onMouseLeave);
-    window.addEventListener('resize', onResize);
+    window.addEventListener("mousemove", onMouseMove);
+    window.addEventListener("mouseleave", onMouseLeave);
+    window.addEventListener("resize", onResize);
 
     const render = () => {
       ctx.clearRect(0, 0, width, height);
@@ -119,7 +124,10 @@ export const BackgroundEffects: React.FC = () => {
           const dist = Math.sqrt(dx * dx + dy * dy);
 
           if (dist < connectionDistance) {
-            const alpha = (1.0 - dist / connectionDistance) * 0.1 * Math.min(p1.alpha, p2.alpha);
+            const alpha =
+              (1.0 - dist / connectionDistance) *
+              0.1 *
+              Math.min(p1.alpha, p2.alpha);
             const { r, g, b } = p1.color;
             ctx.beginPath();
             ctx.moveTo(p1.x, p1.y);
@@ -138,16 +146,19 @@ export const BackgroundEffects: React.FC = () => {
 
     return () => {
       cancelAnimationFrame(animationFrameId);
-      window.removeEventListener('mousemove', onMouseMove);
-      window.removeEventListener('mouseleave', onMouseLeave);
-      window.removeEventListener('resize', onResize);
+      window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("mouseleave", onMouseLeave);
+      window.removeEventListener("resize", onResize);
     };
   }, []);
 
   return (
     <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
       {/* Canvas for Colored Particle System */}
-      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full block" />
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 w-full h-full block"
+      />
 
       {/* Subtle grid overlay */}
       <div
@@ -157,7 +168,7 @@ export const BackgroundEffects: React.FC = () => {
             linear-gradient(rgba(6,182,212,0.5) 1px, transparent 1px),
             linear-gradient(90deg, rgba(6,182,212,0.5) 1px, transparent 1px)
           `,
-          backgroundSize: '60px 60px',
+          backgroundSize: "60px 60px",
         }}
       />
 
@@ -167,37 +178,37 @@ export const BackgroundEffects: React.FC = () => {
       {/* Aurora Spot 2 - Center Right Purple */}
       <div
         className="absolute top-[35%] right-[5%] w-[55vw] h-[55vw] max-w-[750px] rounded-full bg-gradient-to-bl from-secondary/10 via-neon-pink/5 to-transparent blur-[150px] animate-float-medium pointer-events-none"
-        style={{ animationDelay: '-3s' }}
+        style={{ animationDelay: "-3s" }}
       />
 
       {/* Aurora Spot 3 - Bottom Left Cyan */}
       <div
         className="absolute bottom-[5%] left-[10%] w-[45vw] h-[45vw] max-w-[600px] rounded-full bg-gradient-to-r from-accent/8 to-transparent blur-[110px] animate-float-fast pointer-events-none"
-        style={{ animationDelay: '-6s' }}
+        style={{ animationDelay: "-6s" }}
       />
 
       {/* Aurora Spot 4 - Mid top magenta accent */}
       <div
         className="absolute top-[20%] left-[45%] w-[30vw] h-[30vw] max-w-[400px] rounded-full bg-gradient-to-br from-neon-pink/6 to-transparent blur-[90px] animate-float-medium pointer-events-none"
-        style={{ animationDelay: '-9s' }}
+        style={{ animationDelay: "-9s" }}
       />
 
       {/* Meteor Trails */}
       <div
         className="absolute left-[25%] top-[-100px] w-[1px] h-[90px] bg-gradient-to-b from-accent to-transparent rotate-[45deg] animate-meteor"
-        style={{ animationDelay: '1s', animationDuration: '7s' }}
+        style={{ animationDelay: "1s", animationDuration: "7s" }}
       />
       <div
         className="absolute left-[55%] top-[-100px] w-[1px] h-[110px] bg-gradient-to-b from-secondary to-transparent rotate-[45deg] animate-meteor"
-        style={{ animationDelay: '3.5s', animationDuration: '9s' }}
+        style={{ animationDelay: "3.5s", animationDuration: "9s" }}
       />
       <div
         className="absolute left-[80%] top-[-100px] w-[1px] h-[70px] bg-gradient-to-b from-primary to-transparent rotate-[45deg] animate-meteor"
-        style={{ animationDelay: '5.5s', animationDuration: '6s' }}
+        style={{ animationDelay: "5.5s", animationDuration: "6s" }}
       />
       <div
         className="absolute left-[10%] top-[-100px] w-[1px] h-[60px] bg-gradient-to-b from-neon-pink/80 to-transparent rotate-[45deg] animate-meteor"
-        style={{ animationDelay: '8s', animationDuration: '8s' }}
+        style={{ animationDelay: "8s", animationDuration: "8s" }}
       />
     </div>
   );

@@ -117,7 +117,7 @@ export const portfolioData = {
     careerObjective: "Aspiring Full Stack Developer and B.Tech Computer Science student with hands-on experience in building scalable web applications using the MERN Stack. Proficient in Java, JavaScript, React.js, Node.js, Express.js, and MongoDB, with a strong understanding of REST APIs and role-based authentication. Seeking an entry-level Software Developer role to apply my problem-solving skills, contribute to real-world projects, and grow in a dynamic development environment.",
     degree: "Bachelor of Technology",
     branch: "Computer Science Engineering",
-    cgpa: "7.5",
+    cgpa: "8.0",
     location: "Motihari, Bihar, India",
     languages: ["English", "Hindi"],
     interests: ["Full Stack Development", "REST APIs", "DSA (Java)", "Software Testing (QA)"],

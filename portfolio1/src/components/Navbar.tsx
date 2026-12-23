@@ -1,72 +1,83 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FiMenu, FiX, FiSun, FiMoon, FiGithub, FiLinkedin, FiDownload } from 'react-icons/fi';
-import { portfolioData } from '../config/portfolioData';
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  FiMenu,
+  FiX,
+  FiSun,
+  FiMoon,
+  FiGithub,
+  FiLinkedin,
+  FiDownload,
+} from "react-icons/fi";
+import { portfolioData } from "../config/portfolioData";
 
 interface NavbarProps {
   activeSection: string;
   onNavClick: (sectionId: string) => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavClick }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  activeSection,
+  onNavClick,
+}) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDark, setIsDark] = useState(true);
 
   // Core navigation items displayed on desktop
   const primaryLinks = [
-    { label: 'Home', id: 'home' },
-    { label: 'About', id: 'about' },
-    { label: 'Journey', id: 'journey' },
-    { label: 'Skills', id: 'skills' },
-    { label: 'Projects', id: 'projects' },
-    { label: 'Contact', id: 'contact' },
+    { label: "Home", id: "home" },
+    { label: "About", id: "about" },
+    { label: "Journey", id: "journey" },
+    { label: "Skills", id: "skills" },
+    { label: "Projects", id: "projects" },
+    { label: "Contact", id: "contact" },
   ];
 
   // Full list of sections for hamburger menu
   const allLinks = [
-    { label: 'Home', id: 'home' },
-    { label: 'About', id: 'about' },
-    { label: 'Journey', id: 'journey' },
-    { label: 'Education', id: 'education' },
-    { label: 'Skills', id: 'skills' },
-    { label: 'Projects', id: 'projects' },
-    { label: 'Achievements', id: 'achievements' },
-    { label: 'Certificates', id: 'certificates' },
-    { label: 'Gallery', id: 'gallery' },
-    { label: 'Services', id: 'services' },
-    { label: 'Testimonials', id: 'testimonials' },
-    { label: 'Social Hub', id: 'social-hub' },
-    { label: 'Contact', id: 'contact' },
+    { label: "Home", id: "home" },
+    { label: "About", id: "about" },
+    { label: "Journey", id: "journey" },
+    { label: "Education", id: "education" },
+    { label: "Skills", id: "skills" },
+    { label: "Projects", id: "projects" },
+    { label: "Achievements", id: "achievements" },
+    { label: "Certificates", id: "certificates" },
+    { label: "Gallery", id: "gallery" },
+    { label: "Services", id: "services" },
+    { label: "Testimonials", id: "testimonials" },
+    { label: "Social Hub", id: "social-hub" },
+    { label: "Contact", id: "contact" },
   ];
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     // Initialize Theme
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'light') {
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "light") {
       setIsDark(false);
-      document.documentElement.classList.remove('dark');
+      document.documentElement.classList.remove("dark");
     } else {
       setIsDark(true);
-      document.documentElement.classList.add('dark');
+      document.documentElement.classList.add("dark");
     }
 
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const toggleTheme = () => {
     if (isDark) {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
+      document.documentElement.classList.remove("dark");
+      localStorage.setItem("theme", "light");
       setIsDark(false);
     } else {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
+      document.documentElement.classList.add("dark");
+      localStorage.setItem("theme", "dark");
       setIsDark(true);
     }
   };
@@ -79,16 +90,16 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavClick }) => 
   return (
     <>
       <header
-        className={`fixed top-10 left-0 w-full z-50 transition-all duration-500 ${
+        className={`fixed top-1 left-0 w-full z-50 transition-all duration-500 ${
           isScrolled
-            ? 'py-3 bg-slate-950/70 backdrop-blur-xl border-b border-white/10 shadow-glass'
-            : 'py-5 bg-transparent'
+            ? "py-3 bg-slate-950/70 backdrop-blur-xl border-b border-white/10 shadow-glass"
+            : "py-5 bg-transparent"
         }`}
       >
         <div className="navbar-shell max-w-7xl mx-auto px-4 sm:px-6 md:px-10 flex items-center justify-between gap-4">
           {/* Logo */}
-          <button 
-            onClick={() => handleLinkClick('home')}
+          <button
+            onClick={() => handleLinkClick("home")}
             className="flex min-w-0 items-center gap-2 group font-sans text-xl font-extrabold tracking-tight text-white"
           >
             <img
@@ -104,24 +115,50 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavClick }) => 
           {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1 backdrop-blur-md">
             {primaryLinks.map((link) => (
-              <button
+              // <button
+              //   key={link.id}
+              //   onClick={() => handleLinkClick(link.id)}
+              //   className={`relative rounded-full px-3.5 py-2 font-sans text-xs font-semibold tracking-wide transition-all duration-300 ${
+              //     activeSection === link.id
+              //       ? 'bg-white/10 text-white shadow-[0_0_18px_rgba(34,211,238,0.1)]'
+              //       : 'text-slate-400 hover:bg-white/5 hover:text-white'
+              //   }`}
+              // >
+              //   {link.label}
+              //   {activeSection === link.id && (
+              //     <motion.span
+              //       layoutId="activeTab"
+              //       className="absolute bottom-1 left-1/2 h-0.5 w-5 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_8px_#06B6D4]"
+              //       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+              //     />
+              //   )}
+              // </button>
+              <a
                 key={link.id}
-                onClick={() => handleLinkClick(link.id)}
+                href={`#${link.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  window.history.pushState(null, "", `#${link.id}`);
+                  handleLinkClick(link.id);
+                }}
+                aria-current={
+                  activeSection === link.id ? "location" : undefined
+                }
                 className={`relative rounded-full px-3.5 py-2 font-sans text-xs font-semibold tracking-wide transition-all duration-300 ${
                   activeSection === link.id
-                    ? 'bg-white/10 text-white shadow-[0_0_18px_rgba(34,211,238,0.1)]'
-                    : 'text-slate-400 hover:bg-white/5 hover:text-white'
+                    ? "bg-white/10 text-white"
+                    : "text-slate-400 hover:bg-white/5 hover:text-white"
                 }`}
               >
                 {link.label}
+
                 {activeSection === link.id && (
                   <motion.span
                     layoutId="activeTab"
-                    className="absolute bottom-1 left-1/2 h-0.5 w-5 -translate-x-1/2 rounded-full bg-accent shadow-[0_0_8px_#06B6D4]"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    className="absolute bottom-1 left-1/2 h-0.5 w-5 -translate-x-1/2 rounded-full bg-accent"
                   />
                 )}
-              </button>
+              </a>
             ))}
           </nav>
 
@@ -191,20 +228,24 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, onNavClick }) => 
           >
             <nav className="flex flex-col items-center gap-6">
               {allLinks.map((link, idx) => (
-                <motion.button
+                <motion.a
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: idx * 0.03 }}
-                  key={link.id}
-                  onClick={() => handleLinkClick(link.id)}
-                  className={`font-sans text-xl font-bold tracking-widest uppercase transition-colors duration-200 ${
+                  href={`#${link.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    window.history.pushState(null, "", `#${link.id}`);
+                    handleLinkClick(link.id);
+                  }}
+                  className={`font-sans text-xl font-bold tracking-widest uppercase cursor-pointer transition-colors duration-200 ${
                     activeSection === link.id
-                      ? 'text-accent drop-shadow-[0_0_8px_rgba(6,182,212,0.5)]'
-                      : 'text-slate-400 hover:text-white'
+                      ? "text-accent drop-shadow-[0_0_8px_rgba(6,182,212,0.5)]"
+                      : "text-slate-400 hover:text-white"
                   }`}
                 >
                   {link.label}
-                </motion.button>
+                </motion.a>
               ))}
             </nav>
 
